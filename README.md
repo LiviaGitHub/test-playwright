@@ -130,7 +130,7 @@ A very popular website for automation interview preparation.
 
 ---
 
-## 1-Hour Nearform Mock Interview
+## 1-Hour Mock Interview
 
 If I were interviewing you, I would ask you to:
 
