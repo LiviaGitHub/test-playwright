@@ -1,0 +1,23 @@
+{
+  "name": "test-playwright",
+  "version": "1.0.0",
+  "description": "**Playwright, Cypress, API testing, JavaScript, flaky tests, iframes, and real-world testing scenarios.**",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LiviaGitHub/test-playwright.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/LiviaGitHub/test-playwright/issues"
+  },
+  "homepage": "https://github.com/LiviaGitHub/test-playwright#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "@types/node": "^25.9.3"
+  }
+}

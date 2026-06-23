@@ -1,143 +1,100 @@
-### Perfect Preparation for coding live test
+# test-playwright
 
-**Playwright, Cypress, API testing, JavaScript, flaky tests, iframes, and real-world testing scenarios.**
+This project was created to test the **MCP (Model Context Protocol) integration with Claude Desktop**.
 
-### 1. SauceDemo (E-commerce)
-
-[https://www.saucedemo.com](https://www.saucedemo.com)
-
-**Exercises:**
-
-* Valid login
-* Invalid login
-* Add product to cart
-* Remove product from cart
-* Complete checkout flow
-* Validate product sorting
-
-This is probably the closest type of application you might encounter during the live coding interview.
+The goal was to explore how Claude can read, understand, and interact with a real codebase directly through MCP — suggesting improvements, refactoring code, creating new files, and setting up CI/CD, all from a conversation.
 
 ---
 
-### 2. The Internet
+## About the project
 
-[https://the-internet.herokuapp.com](https://the-internet.herokuapp.com)
-
-**Exercises:**
-
-* iFrames
-* Multiple Windows
-* File Upload
-* Drag and Drop
-* Dynamic Controls
-* Infinite Scroll
-* Authentication
-
-Excellent for practicing challenging UI elements and common automation interview questions.
+An end-to-end test suite for [SauceDemo](https://www.saucedemo.com/), a demo e-commerce app commonly used for QA practice. Built with **Playwright** and **TypeScript**, following the **Page Object Model (POM)** pattern.
 
 ---
 
-### 3. Practice Expand Testing
+## Tech stack
 
-[https://practice.expandtesting.com](https://practice.expandtesting.com)
-
-**Exercises:**
-
-* OAuth
-* Iframes
-* Flaky Tests
-* Dynamic IDs
-* Tables
-* Alerts
-* API Testing
-* Infinite Scroll
-
-One of the best websites currently available for Playwright practice.
+- [Playwright](https://playwright.dev/)
+- TypeScript
+- GitHub Actions (CI/CD)
 
 ---
 
-### 4. Automation Exercise
+## Project structure
 
-[https://automationexercise.com](https://automationexercise.com)
-
-**Exercises:**
-
-* User registration
-* Login
-* Product search
-* Shopping cart
-* Checkout process
-
-Great for simulating real end-to-end testing scenarios.
-
----
-
-### 5. UI Testing Playground
-
-[https://www.uitestingplayground.com](https://www.uitestingplayground.com)
-
-**Exercises:**
-
-* Dynamic ID
-* AJAX Requests
-* Delayed Elements
-* Visibility Testing
-* Mouse Over
-
-Perfect for learning how to handle common causes of flaky tests.
+```
+test-playwright/
+├── pages/              # Page Object Model classes
+│   ├── LoginPage.ts
+│   ├── Inventory.ts
+│   ├── InventoryItem.ts
+│   ├── Cart.ts
+│   ├── Header.ts
+│   └── CheckoutPage.ts
+├── tests/              # Test specs
+│   ├── login.spec.ts
+│   ├── sorting.spec.ts
+│   ├── cart.spec.ts
+│   ├── checkout.spec.ts
+│   └── order.spec.ts
+├── test-data/          # Reusable test data
+│   ├── users.ts
+│   └── checkout.ts
+├── playwright.config.ts
+└── .github/
+    └── workflows/
+        └── playwright.yml
+```
 
 ---
 
-### 6. DemoQA
+## Test coverage
 
-[https://demoqa.com](https://demoqa.com)
-
-**Exercises:**
-
-* Forms
-* Tables
-* Alerts
-* Frames
-* Widgets
-
-A very popular website for automation interview preparation.
+| Spec | Tests |
+|---|---|
+| `login.spec.ts` | Valid login, invalid credentials, locked out user, problem user, empty fields, logout |
+| `sorting.spec.ts` | Sort A→Z, Z→A, price low→high, price high→low |
+| `cart.spec.ts` | Add multiple items, badge count, remove one/all items, continue shopping |
+| `checkout.spec.ts` | Full happy path, multi-item order, missing fields validation, cancel |
+| `order.spec.ts` | Full order flow end-to-end |
 
 ---
 
-### 7. API Testing Practice
+## Running the tests
 
-#### ReqRes
+Install dependencies:
 
-[https://reqres.in](https://reqres.in)
+```bash
+npm install
+npx playwright install
+```
 
-**Exercises:**
+Run all tests:
 
-* GET
-* POST
-* PUT
-* DELETE
-* Authentication
+```bash
+npx playwright test
+```
 
-#### Restful Booker
+Run a specific spec:
 
-[https://restful-booker.herokuapp.com/apidoc/index.html](https://restful-booker.herokuapp.com/apidoc/index.html)
+```bash
+npx playwright test tests/login.spec.ts
+```
 
-**Exercises:**
+Run on a specific browser:
 
-* Full CRUD operations
-* Authentication
-* Schema validation
+```bash
+npx playwright test --project=chromium
+```
+
+View the HTML report:
+
+```bash
+npx playwright show-report
+```
 
 ---
 
-## 1-Hour Mock Interview
+## CI/CD
 
-If I were interviewing you, I would ask you to:
-
-1. Automate the SauceDemo login flow.
-2. Add a product to the cart.
-3. Validate the cart total.
-4. Create a Page Object for the flow.
-5. Explain how you would integrate the tests into GitHub Actions.
-6. Explain how you would prevent flaky tests.
-7. Add an API test using ReqRes.
+Tests run automatically on every push and pull request to `main`/`master` via GitHub Actions, across **Chromium**, **Firefox**, and **WebKit** in parallel. Reports are uploaded as artifacts and retained for 30 days.
